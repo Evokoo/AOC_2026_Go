@@ -1,4 +1,4 @@
-module github.com/Evokoo/EBC_2026_Go
+module github.com/Evokoo/AOC_2026_Go
 
 go 1.25.0
 

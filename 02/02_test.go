@@ -15,8 +15,8 @@ type Test struct {
 }
 
 var tests = []Test{
-	{part: 1, file: "inputs/example_I.txt", target: -1},
-	// {part: 1, file: "inputs/input.txt", target: -1},
+	{part: 1, file: "inputs/example_I.txt", target: 11},
+	{part: 1, file: "inputs/input.txt", target: 3337},
 	// {part: 2, file: "inputs/example_II.txt", target: -1},
 	// {part: 2, file: "inputs/input.txt", target: -1},
 }

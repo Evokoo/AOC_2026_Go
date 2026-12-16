@@ -5,9 +5,9 @@ func Solve(file string, part int) int {
 
 	switch part {
 	case 1:
-		return I(values)
+		return I(values, true)
 	case 2:
-		return 0
+		return I(values, false)
 	}
 
 	panic("Invalid part")

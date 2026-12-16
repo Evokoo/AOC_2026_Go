@@ -13,7 +13,7 @@ import (
 // I
 // ========================
 
-func I(values []int) int {
+func I(values []int, ascending bool) int {
 	count := make(map[int]int)
 
 	for _, value := range values {
@@ -26,7 +26,11 @@ func I(values []int) int {
 	}
 
 	slices.SortFunc(keys, func(a, b int) int {
-		return cmp.Compare(count[b], count[a])
+		if ascending {
+			return cmp.Compare(count[b], count[a])
+		} else {
+			return cmp.Compare(count[a], count[b])
+		}
 	})
 
 	result := 1

@@ -5,20 +5,20 @@ import (
 )
 
 // ========================
-// I
+// I && II
 // ========================
 
 var PATTERN = "roygbv"
 var LENGTH = len(PATTERN)
+var ORDER = map[rune]int{'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
 
-func I(sequence []rune) int {
-	order := map[rune]int{'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
+func I(sequence Sequence) int {
 	index := 0
 	steps := 0
 
 	for _, char := range sequence {
 		current := rune(PATTERN[index])
-		nextIndex := order[char]
+		nextIndex := ORDER[char]
 
 		if char == current {
 			steps += LENGTH
@@ -38,7 +38,39 @@ func I(sequence []rune) int {
 // PARSER
 // ========================
 
-func parseInput(file string) []rune {
+type Sequence []rune
+
+func (s Sequence) ReOrder() Sequence {
+	count := make(map[rune]int)
+	for _, char := range s {
+		count[char]++
+	}
+
+	var result Sequence
+
+	for range count['r'] {
+		result = append(result, 'r')
+	}
+	for range count['v'] {
+		result = append(result, 'v')
+	}
+	for range count['o'] {
+		result = append(result, 'o')
+	}
+	for range count['b'] {
+		result = append(result, 'b')
+	}
+	for range count['y'] {
+		result = append(result, 'y')
+	}
+	for range count['g'] {
+		result = append(result, 'g')
+	}
+
+	return result
+}
+
+func parseInput(file string) Sequence {
 	data := utils.ReadFile(file)
 	return []rune(data)
 }

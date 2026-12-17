@@ -36,11 +36,11 @@ func I(grid Grid) int {
 // II
 // ========================
 
-func II(grid Grid, rn, ri int) int {
+func II(grid Grid, run, rise int) int {
 	boxes := 0
 
-	ux, uy := rn, ri
-	vx, vy := -ri, rn
+	ux, uy := run, rise
+	vx, vy := -rise, run
 	dx, dy := ux+vx, uy+vy
 
 	for point := range grid.points {

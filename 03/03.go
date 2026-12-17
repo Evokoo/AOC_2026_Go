@@ -7,7 +7,14 @@ func Solve(file string, part int) int {
 	case 1:
 		return I(grid)
 	case 2:
-		return 0
+		total := 0
+
+		for run := 1; run < grid.cols; run++ {
+			for rise := 0; rise < grid.rows; rise++ {
+				total += II(grid, run, rise)
+			}
+		}
+		return total
 	}
 
 	panic("Invalid part")

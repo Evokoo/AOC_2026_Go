@@ -22,11 +22,35 @@ func I(grid Grid) int {
 			if grid.points.Has(a) && grid.points.Has(b) && grid.points.Has(c) {
 				boxes++
 			}
-
 			a.x++
 			b.y++
 			c.x++
 			c.y++
+		}
+	}
+
+	return boxes
+}
+
+// ========================
+// II
+// ========================
+
+func II(grid Grid, rn, ri int) int {
+	boxes := 0
+
+	ux, uy := rn, ri
+	vx, vy := -ri, rn
+	dx, dy := ux+vx, uy+vy
+
+	for point := range grid.points {
+		a := Coordinate{point.x + ux, point.y + uy}
+		b := Coordinate{point.x + vx, point.y + vy}
+		c := Coordinate{point.x + dx, point.y + dy}
+
+		if grid.InBounds(a) && grid.InBounds(b) && grid.InBounds(c) &&
+			grid.points.Has(a) && grid.points.Has(b) && grid.points.Has(c) {
+			boxes++
 		}
 	}
 

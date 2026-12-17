@@ -7,8 +7,7 @@ func Solve(file string, part int) int {
 	case 1:
 		return I(sequence)
 	case 2:
-		reOrdered := sequence.ReOrder()
-		return I(reOrdered)
+		return II(sequence)
 	}
 
 	panic("Invalid part")

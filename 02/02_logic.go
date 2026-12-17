@@ -1,17 +1,32 @@
 package day02
 
 import (
+	"cmp"
+	"maps"
+	"slices"
+
 	"github.com/Evokoo/AOC_2026_Go/utils"
 )
 
 // ========================
-// I && II
+// GLOBAL
 // ========================
 
 var PATTERN = "roygbv"
 var LENGTH = len(PATTERN)
 var ORDER = map[rune]int{'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
 
+func getDistance(current, next int) int {
+	if current < next {
+		return next - current
+	}
+	return LENGTH - (current - next)
+
+}
+
+// ========================
+// I
+// ========================
 func I(sequence Sequence) int {
 	index := 0
 	steps := 0
@@ -22,11 +37,8 @@ func I(sequence Sequence) int {
 
 		if char == current {
 			steps += LENGTH
-		} else if index < nextIndex {
-			steps += nextIndex - index
-			index = nextIndex
-		} else if index > nextIndex {
-			steps += LENGTH - (index - nextIndex)
+		} else {
+			steps += getDistance(index, nextIndex)
 			index = nextIndex
 		}
 	}
@@ -35,40 +47,37 @@ func I(sequence Sequence) int {
 }
 
 // ========================
+// II
+// ========================
+func II(sequence Sequence) int {
+	count := make(map[rune]int)
+	for _, char := range sequence {
+		count[char]++
+	}
+
+	totalDistance := count['r'] * LENGTH
+	index := ORDER['r']
+	delete(count, 'r')
+
+	for len(count) > 0 {
+		keys := slices.Collect(maps.Keys(count))
+		slices.SortFunc(keys, func(a, b rune) int {
+			return cmp.Compare(getDistance(index, ORDER[b]), getDistance(index, ORDER[a]))
+		})
+		next := keys[0]
+		totalDistance += (count[next]-1)*LENGTH + getDistance(index, ORDER[next])
+		index = ORDER[next]
+		delete(count, next)
+	}
+
+	return totalDistance
+}
+
+// ========================
 // PARSER
 // ========================
 
 type Sequence []rune
-
-func (s Sequence) ReOrder() Sequence {
-	count := make(map[rune]int)
-	for _, char := range s {
-		count[char]++
-	}
-
-	var result Sequence
-
-	for range count['r'] {
-		result = append(result, 'r')
-	}
-	for range count['v'] {
-		result = append(result, 'v')
-	}
-	for range count['o'] {
-		result = append(result, 'o')
-	}
-	for range count['b'] {
-		result = append(result, 'b')
-	}
-	for range count['y'] {
-		result = append(result, 'y')
-	}
-	for range count['g'] {
-		result = append(result, 'g')
-	}
-
-	return result
-}
 
 func parseInput(file string) Sequence {
 	data := utils.ReadFile(file)

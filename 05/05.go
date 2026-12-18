@@ -1,6 +1,7 @@
 package day05
 
 func Solve(file string, part int) int {
+	parseInput(file)
 
 	switch part {
 	case 1:

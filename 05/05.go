@@ -7,7 +7,7 @@ func Solve(file string, part int) int {
 	case 1:
 		return I(buttons)
 	case 2:
-		return 0
+		return II(buttons)
 	}
 
 	panic("Invalid part")

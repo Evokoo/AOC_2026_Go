@@ -11,47 +11,66 @@ import (
 // I
 // ========================
 
-func I(buttons []Buttons) int {
-	values := make(utils.Set[int])
-	BFS(buttons, values, 3)
-
-	total := 0
-	for value := range values {
-		total += value
-	}
-
-	return total
-}
-
-func BFS(btns []Buttons, values utils.Set[int], limit int) {
-	queue := []Microwave{{0, 0}}
+func I(btns []Buttons) int {
+	queue := [][2]int{{0, 0}}
+	seen := make(utils.Set[int])
+	sum := 0
 
 	for len(queue) > 0 {
 		current := queue[0]
 		queue = queue[1:]
 
-		values.Add(current.display)
-		if current.inputs == limit {
+		if !seen.Has(current[0]) {
+			sum += current[0]
+			seen.Add(current[0])
+		}
+
+		if current[1] == 3 {
 			continue
 		}
 
 		for _, btn := range btns {
-			nextDisplay := btn.action(current.display, btn.args...)
-			if nextDisplay > 9999 {
-				nextDisplay = current.display
-			}
-			queue = append(queue, Microwave{nextDisplay, current.inputs + 1})
+			nextDisplay := btn.action(current[0], btn.args...)
+			queue = append(queue, [2]int{nextDisplay, current[1] + 1})
 		}
 	}
+
+	return sum
+}
+
+// ========================
+// II
+// ========================
+
+func II(btns []Buttons) int {
+	seen := make(utils.Set[int])
+	queue := []int{0}
+	seen.Add(0)
+
+	sum := 0
+	for len(queue) > 0 {
+		cur := queue[0]
+		queue = queue[1:]
+		sum += cur
+
+		for _, btn := range btns {
+			next := btn.action(cur, btn.args...)
+			if next > 9999 {
+				continue
+			}
+			if !seen.Has(next) {
+				seen.Add(next)
+				queue = append(queue, next)
+			}
+		}
+	}
+
+	return sum
 }
 
 // ========================
 // PARSER
 // ========================
-
-type Microwave struct {
-	display, inputs int
-}
 
 type Buttons struct {
 	label  string

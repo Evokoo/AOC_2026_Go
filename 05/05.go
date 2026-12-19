@@ -1,11 +1,11 @@
 package day05
 
 func Solve(file string, part int) int {
-	parseInput(file)
+	buttons := parseInput(file)
 
 	switch part {
 	case 1:
-		return 0
+		return I(buttons)
 	case 2:
 		return 0
 	}

@@ -4,10 +4,12 @@ package day06
 // I
 // ========================
 
-func I(){}
+func I() {}
 
 // ========================
 // PARSER
 // ========================
 
-func parseInput(){}
+func parseInput(file string) {
+
+}

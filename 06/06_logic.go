@@ -12,9 +12,7 @@ import (
 // ========================
 
 func I(lights Lights) int {
-
 	for len(lights) > 1 {
-
 		var remove []*Light
 		for _, l := range lights {
 			if len(l.connections) == 2 || len(l.connections) == 3 {
@@ -30,7 +28,6 @@ func I(lights Lights) int {
 			for neighbor := range l.connections {
 				neighbor.connections.Remove(l)
 			}
-
 			delete(lights, l.id)
 		}
 	}
@@ -39,7 +36,7 @@ func I(lights Lights) int {
 		return id
 	}
 
-	return 0
+	panic("Center not found")
 }
 
 // ========================

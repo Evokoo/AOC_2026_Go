@@ -16,9 +16,9 @@ type Test struct {
 
 var tests = []Test{
 	{part: 1, file: "inputs/example_I.txt", target: 16},
-	// {part: 1, file: "inputs/input.txt", target: -1},
-	// {part: 2, file: "inputs/example_II.txt", target: -1},
-	// {part: 2, file: "inputs/input.txt", target: -1},
+	{part: 1, file: "inputs/input.txt", target: 7971},
+	{part: 2, file: "inputs/example_II.txt", target: 16},
+	{part: 2, file: "inputs/input.txt", target: 1655},
 }
 
 var _ = Describe("AOC_2026_Go - 04", func() {

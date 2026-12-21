@@ -52,7 +52,7 @@ func (b Barcode) Decode() int {
 	}
 
 step:
-	for i := 1; i <= len(b); i++ { // Window Size
+	for i := 1; i <= len(b); i++ {
 		want := make([]byte, i)
 
 		for j := 0; j < len(b); j++ {

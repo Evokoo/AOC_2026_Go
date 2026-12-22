@@ -11,14 +11,14 @@ import (
 type Test struct {
 	file   string
 	part   int
-	target int
+	target string
 }
 
 var tests = []Test{
-	{part: 1, file: "inputs/example_I.txt", target: -1},
-	// {part: 1, file: "inputs/input.txt", target: -1},
-	// {part: 2, file: "inputs/example_II.txt", target: -1},
-	// {part: 2, file: "inputs/input.txt", target: -1},
+	{part: 1, file: "inputs/example_I.txt", target: "dceacbed"},
+	{part: 1, file: "inputs/input.txt", target: "pbbkcsppkvwspbtv"},
+	// {part: 2, file: "inputs/example_II.txt", target: "____"},
+	// {part: 2, file: "inputs/input.txt", target: "____"},
 }
 
 var _ = Describe("AOC_2026_Go - 08", func() {

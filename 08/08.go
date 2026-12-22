@@ -1,13 +1,13 @@
 package day08
 
-func Solve(file string, part int) int {
-	parseInput(file)
+func Solve(file string, part int) string {
+	spec := parseInput(file)
 
 	switch part {
 	case 1:
-		return 0
+		return I(spec)
 	case 2:
-		return 0
+		return "ANSWER"
 	}
 
 	panic("Invalid part")

@@ -43,7 +43,7 @@ func (p *Program) Run(instruction Instruction) {
 func parseInput(file string) []Instruction {
 	data := utils.ReadFile(file)
 
-	var insturctions []Instruction
+	var instructions []Instruction
 	for line := range strings.SplitSeq(data, "\n") {
 		var instruction Instruction
 
@@ -75,8 +75,8 @@ func parseInput(file string) []Instruction {
 				instruction.action = func(acc int) int { return acc + value }
 			}
 		}
-		insturctions = append(insturctions, instruction)
+		instructions = append(instructions, instruction)
 	}
 
-	return insturctions
+	return instructions
 }

@@ -1,13 +1,17 @@
 package day09
 
+import "github.com/Evokoo/AOC_2026_Go/utils"
+
 // ========================
 // I
 // ========================
 
-func I(){}
+func I() {}
 
 // ========================
 // PARSER
 // ========================
 
-func parseInput(){}
+func parseInput(file string) {
+	data := utils.ReadFile(file)
+}

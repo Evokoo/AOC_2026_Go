@@ -1,11 +1,11 @@
 package day09
 
 func Solve(file string, part int) int {
-	parseInput(file)
+	circuit := parseInput(file)
 
 	switch part {
 	case 1:
-		return 0
+		return I(circuit)
 	case 2:
 		return 0
 	}

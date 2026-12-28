@@ -15,6 +15,7 @@ import (
 
 func I(circuit Circuit) int {
 	circuit.Repair()
+	circuit.View()
 	return circuit.Quote()
 }
 

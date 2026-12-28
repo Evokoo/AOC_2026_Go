@@ -14,17 +14,115 @@ import (
 // ========================
 
 func I(circuit Circuit) int {
+	circuit.Repair()
+	return circuit.Quote()
+}
 
+// ========================
+// PARSER
+// ========================
+
+type Coordinate struct{ x, y int }
+
+var DIRECTIONS = []Coordinate{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}
+
+type Circuit struct {
+	layout        [][]rune
+	width, height int
+}
+
+func (c Circuit) Inspect(x, y int) (rune, bool) {
+	var paths [4]int
+	var tiles [4]rune
+
+	for i, dir := range DIRECTIONS {
+		nx := x + dir.x
+		ny := y + dir.y
+
+		if nx < 0 || nx >= c.width || ny < 0 || ny >= c.height {
+			paths[i] = 1
+		} else {
+			tile := c.layout[ny][nx]
+			tiles[i] = tile
+
+			switch i {
+			case 0: // Right
+				if !strings.ContainsRune("-J7.", tile) {
+					paths[i] = 1
+				}
+			case 1: // Left
+				if !strings.ContainsRune("-FL.", tile) {
+					paths[i] = 1
+				}
+			case 2: // Down
+				if !strings.ContainsRune("|LJ.", tile) {
+					paths[i] = 1
+				}
+			case 3: // Up
+				if !strings.ContainsRune("|F7.", tile) {
+					paths[i] = 1
+				}
+			}
+		}
+	}
+
+	R, L, D, U := paths[0], paths[1], paths[2], paths[3]
+	open := R + L + D + U
+
+	if open == 2 {
+		if R == 0 && D == 0 {
+			return 'F', true
+		}
+		if L == 0 && D == 0 {
+			return '7', true
+		}
+		if R == 0 && U == 0 {
+			return 'L', true
+		}
+		if L == 0 && U == 0 {
+			return 'J', true
+		}
+		if L == 0 && R == 0 {
+			return '-', true
+		}
+		if U == 0 && D == 0 {
+			return '|', true
+		}
+	} else {
+		R, L, D, U := tiles[0], tiles[1], tiles[2], tiles[3]
+		if strings.ContainsRune("-J7", R) && strings.ContainsRune("|JL", D) {
+			return 'F', true
+		}
+		if strings.ContainsRune("-LF", L) && strings.ContainsRune("|JL", D) {
+			return '7', true
+		}
+		if strings.ContainsRune("-J7", R) && strings.ContainsRune("|7F", U) {
+			return 'L', true
+		}
+		if strings.ContainsRune("-LF", L) && strings.ContainsRune("|7F", U) {
+			return 'J', true
+		}
+		if strings.ContainsRune("|F7", U) && strings.ContainsRune("|JL", D) {
+			return '|', true
+		}
+		if strings.ContainsRune("-J7", R) && strings.ContainsRune("-FL", L) {
+			return '-', true
+		}
+		if strings.ContainsRune("|F7", U) && strings.ContainsRune("|JL", D) {
+			return '|', true
+		}
+	}
+
+	return '.', false
+}
+func (c *Circuit) Repair() {
 	updates := make(map[Coordinate]rune)
-
-	for round := 0; ; round++ {
+	for {
 		clear(updates)
-
-		fmt.Println(round)
-		for y, row := range circuit.layout {
+		for y, row := range c.layout {
 			for x, r := range row {
 				if r == '.' {
-					if trace := circuit.Inspect(x, y); trace != '.' {
+					if trace, valid := c.Inspect(x, y); valid {
 						updates[Coordinate{x, y}] = trace
 					}
 				}
@@ -36,72 +134,36 @@ func I(circuit Circuit) int {
 		}
 
 		for coord, trace := range updates {
-			circuit.Update(coord.x, coord.y, trace)
+			c.layout[coord.y][coord.x] = trace
+		}
+	}
+}
+func (c Circuit) Quote() int {
+	cost := 0
+
+	for y, row := range c.layout {
+		for x, char := range row {
+			var base int
+			switch char {
+			case '|':
+				base = 2
+			case '-':
+				base = 3
+			case 'F':
+				base = 5
+			case '7':
+				base = 7
+			case 'L':
+				base = 11
+			case 'J':
+				base = 13
+			}
+
+			cost += (y + 1 + 1000*x) * base
 		}
 	}
 
-	fmt.Println()
-	circuit.View()
-
-	return 0
-
-}
-
-// ========================
-// PARSER
-// ========================
-
-type Coordinate struct{ x, y int }
-
-var DIRECTIONS = []Coordinate{{1, 0}, {0, 1}, {-1, 0}, {0, -1}}
-
-type Circuit struct {
-	layout        [][]rune
-	width, height int
-}
-
-// R D L U
-var TRACEMAP = map[string]rune{
-	"..##": 'F',
-	"..#D": 'F',
-	"..#":  '7',
-	".D#.": 'L',
-	".##.": 'L',
-	"DD..": 'J',
-	"##..": 'J',
-	"D.D.": '-',
-	"D.D#": '-',
-	"U#U.": '-',
-}
-
-var TRACE_ENCODE = map[rune]rune{
-	'F': 'D', '7': 'D', 'J': 'U', 'L': 'U', '#': '#', '-': 'H', '|': 'V', '.': '.',
-}
-
-func (c Circuit) Inspect(x, y int) rune {
-	neighbours := make([]rune, 4)
-
-	for i, dir := range DIRECTIONS {
-		next := Coordinate{x + dir.x, y + dir.y}
-
-		if next.x >= 0 && next.x < c.width && next.y >= 0 && next.y < c.height {
-			neighbours[i] = TRACE_ENCODE[c.layout[next.y][next.x]]
-
-		} else {
-			neighbours[i] = '#'
-		}
-	}
-
-	fmt.Println(x, y, string(neighbours))
-
-	if trace, found := TRACEMAP[string(neighbours)]; found {
-		return trace
-	} else {
-		return '.'
-	}
-}
-func (c *Circuit) Update(x, y int, trace rune) {
-	c.layout[y][x] = trace
+	return cost
 }
 func (c Circuit) View() {
 	for _, row := range c.layout {

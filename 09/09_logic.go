@@ -15,7 +15,6 @@ import (
 
 func I(circuit Circuit) int {
 	circuit.Repair()
-	circuit.View()
 	return circuit.Quote()
 }
 
@@ -108,9 +107,6 @@ func (c Circuit) Inspect(x, y int) (rune, bool) {
 		}
 		if strings.ContainsRune("-J7", R) && strings.ContainsRune("-FL", L) {
 			return '-', true
-		}
-		if strings.ContainsRune("|F7", U) && strings.ContainsRune("|JL", D) {
-			return '|', true
 		}
 	}
 
